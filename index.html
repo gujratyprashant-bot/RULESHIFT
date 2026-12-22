@@ -115,7 +115,7 @@ function renderAchievements(){const defs=[['first','✦','First Light','Solve yo
 $('continueBtn').onclick=()=>startLevel(Math.min(save.unlocked,TOTAL));$('levelsBtn').onclick=()=>showScreen('levels');$('dailyBtn').onclick=()=>startLevel(1,true);$('achBtn').onclick=()=>showScreen('achievements');$('backHome').onclick=()=>showScreen('home');$('undoBtn').onclick=undo;$('resetBtn').onclick=reset;$('hintBtn').onclick=hint;$('fireBtn').onclick=trace;$('winLevels').onclick=()=>{$('winModal').classList.remove('show');showScreen('levels')};$('nextBtn').onclick=()=>{$('winModal').classList.remove('show');if(mode==='daily')showScreen('home');else startLevel(Math.min(TOTAL,game.level+1))};$('startTutorial').onclick=()=>$('introModal').classList.remove('show');$('soundBtn').onclick=()=>{save.sound=!save.sound;updateHome();persist();if(save.sound)tone(600,.1)};
 document.querySelectorAll('[data-screen]').forEach(b=>b.onclick=()=>showScreen(b.dataset.screen));document.querySelectorAll('[data-board]').forEach(b=>b.onclick=()=>renderLeaderboard(b.dataset.board));
 $('leaderRows').addEventListener('click',()=>{});$('levelsBtn').addEventListener('contextmenu',e=>e.preventDefault());
-updateHome();$('splash').classList.add('');setTimeout(()=>$('splash').classList.add('out'),1900);setTimeout(()=>$('splash').remove(),2800);
+updateHome();setTimeout(()=>$('splash').classList.add('out'),1900);setTimeout(()=>$('splash').remove(),2800);
 })();
 </script>
 </body></html>

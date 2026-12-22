@@ -39,7 +39,7 @@ function level(){
 }
 function updateHUD(){$('sector').textContent=String(sector).padStart(2,'0');$('shards').textContent=shards+' / 3';$('score').textContent=String(score).padStart(4,'0');$('rule').textContent='RULESET: '+rules[mode]}
 function burst(x,y,color,n=12){for(let i=0;i<n;i++){const a=rand(0,Math.PI*2),s=rand(1,4);particles.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:rand(20,42),max:42,color})}}
-function setRule(n){if(n===1){gravity*=-1;mode=gravity<0?2:0}else if(n===2){mode=1}else if(n===3){gravity*=-1;mode=gravity<0?2:0}updateHUD();burst(player.x,player.y,colors[mode],18)}
+function setRule(n){if(n===1){gravity=1;mode=0}else if(n===2){gravity=1;mode=1}else if(n===3){gravity=-1;mode=2}updateHUD();burst(player.x,player.y,colors[mode],18)}
 function rectHit(a,b){return a.x+a.w>b.x&&a.x<b.x+b.w&&a.y+a.h>b.y&&a.y<b.y+b.h}
 function update(dt){
  if(state!=='play')return;worldTime+=dt;const p=player;

@@ -47,17 +47,11 @@ const slash=[1,0,3,2],back=[3,2,1,0];
 function rand(n){return Math.floor(Math.random()*n)}
 function shuffle(a){for(let i=a.length-1;i>0;i--){let j=rand(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
 function makePath(){
- const sy=rand(N),ty=rand(N),start=key(0,sy),end=key(N-1,ty),seen=new Set([start]),path=[start];
- function dfs(pos){
-  if(pos===end)return true;
-  let x=pos%N,y=Math.floor(pos/N);
-  let opts=shuffle([[1,0],[0,-1],[0,1],[-1,0]]).filter(([dx,dy])=>{let nx=x+dx,ny=y+dy;return nx>=0&&nx<N&&ny>=0&&ny<N&&!seen.has(key(nx,ny))});
-  // Bias toward moving right, while allowing winding routes.
-  opts.sort((a,b)=>(b[0]+Math.random()*.7)-(a[0]+Math.random()*.7));
-  for(let [dx,dy] of opts){let np=key(x+dx,y+dy);seen.add(np);path.push(np);if(dfs(np))return true;path.pop();seen.delete(np)}
-  return false;
- }
- if(!dfs(end)){return makePath()}
+ const sy=rand(N),ty=rand(N),bend=1+rand(N-2),path=[];
+ for(let x=0;x<=bend;x++)path.push(key(x,sy));
+ if(ty>sy){for(let y=sy+1;y<=ty;y++)path.push(key(bend,y))}
+ else if(ty<sy){for(let y=sy-1;y>=ty;y--)path.push(key(bend,y))}
+ for(let x=bend+1;x<N;x++)path.push(key(x,ty));
  return {path,sy,ty};
 }
 function turnType(inDir,outDir){if((inDir+1)%4===outDir||(inDir+3)%4===outDir){for(let t=0;t<2;t++){let map=t===0?slash:back;if(map[inDir]===outDir)return t}}return -1}

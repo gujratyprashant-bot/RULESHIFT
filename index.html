@@ -20,6 +20,21 @@
 
 /* premium visual refresh */
 :root{--bg:#080b16;--panel:#10182b;--panel2:#17233c;--line:#283957;--text:#f5f8ff;--muted:#9aaac4;--cyan:#70e7f2;--violet:#9b8cff;--pink:#ff8eb8;--gold:#ffd778;--green:#8de6bd}body{background-color:#080b16;background-image:radial-gradient(ellipse at 12% 0%,#26365b 0,transparent 34%),radial-gradient(ellipse at 90% 22%,#251d4a 0,transparent 28%),linear-gradient(180deg,#0a1020,#080b16 70%);background-attachment:fixed}#app{max-width:1240px;padding-top:25px}.top{padding:12px 16px;margin-bottom:28px;border:1px solid #ffffff12;border-radius:19px;background:#0e1729cc;backdrop-filter:blur(18px);box-shadow:0 12px 40px #0003}.hero-main{min-height:360px;padding:42px;border-radius:30px;background:linear-gradient(115deg,#1b2b4a,#182440 48%,#211e43);border:1px solid #b8d4ff22;box-shadow:0 28px 80px #0005}.hero h1{font-size:clamp(46px,6vw,72px);line-height:.94;letter-spacing:-4px}.hero p{font-size:14px;color:#c2cde2}.mini-card,.feature,.side-card,.game-card,.panel{background:linear-gradient(145deg,#131f36,#0f192c);border-color:#a9c7f21a;box-shadow:0 14px 38px #0002}.mini-card{border-radius:20px;padding:22px}.feature{border-radius:17px;padding:18px}.game-layout{grid-template-columns:minmax(0,1fr) 285px;gap:16px}.game-card{border-radius:25px;padding:20px}.stat{background:#080f20;border-color:#ffffff10}.board-wrap{max-width:590px;padding:13px;border-radius:22px;background:radial-gradient(circle at 50% 45%,#1e365d,#0a1223 75%);border:1px solid #8bdcff35;box-shadow:inset 0 0 50px #030817,0 10px 35px #0003}.board{gap:7px}.cell{border-radius:12px;background:linear-gradient(145deg,#1a2943,#132139);border-color:#ffffff12;box-shadow:inset 0 1px #ffffff08}.cell.mirror{background:linear-gradient(145deg,#29436b,#1b2e4d);border-color:#80dff05c;box-shadow:inset 0 0 22px #77dcff18,0 3px 10px #0002}.cell.mirror:before{height:6px;width:76%;box-shadow:0 0 15px #8beaffbb}.cell.source,.cell.target{border-color:#80eaf4;background:linear-gradient(145deg,#245b70,#273b70);box-shadow:0 0 22px #67e8f933,inset 0 0 18px #67e8f922}.cell.beam{background:linear-gradient(145deg,#2d6784,#25466f);box-shadow:inset 0 0 25px #67e8f977;border-color:#9df5ff}.side-card{border-radius:18px;padding:18px}.panel{border-radius:25px;padding:27px}.level-btn{border-radius:13px;background:#14213a;border-color:#ffffff19}.level-btn.current{box-shadow:0 0 25px #70e7f255}.modal{background:#030712e8;backdrop-filter:blur(16px)}.modal-box{border-radius:25px;background:linear-gradient(145deg,#1c3152,#111b30);border:1px solid #91e7f366;box-shadow:0 28px 100px #000b}.tutorial-dots{display:flex;justify-content:center;gap:7px;margin:16px 0}.tutorial-dots i{width:7px;height:7px;border-radius:9px;background:#ffffff30;transition:.2s}.tutorial-dots i.active{width:23px;background:var(--cyan);box-shadow:0 0 12px #70e7f277}.tutorial-visual{height:100px;display:grid;place-items:center;margin:14px auto;border-radius:16px;background:linear-gradient(145deg,#0c172b,#1b3150);border:1px solid #8ceaff25;color:#aaf6ff;font-size:34px;letter-spacing:5px}.tutorial-copy{min-height:58px}@media(max-width:600px){#app{padding:10px 11px 28px}.top{padding:10px 12px;margin-bottom:17px}.hero-main{min-height:365px;padding:28px 22px}.hero h1{font-size:48px}.game-card{padding:12px}.board{gap:5px}.cell{border-radius:9px}.board-wrap{padding:8px}.panel{padding:18px}}
+
+/* readable optics: explicit mirror faces + live route preview */
+.cell.mirror{background:linear-gradient(145deg,#294b75,#172a4a);border:2px solid #83eaff;box-shadow:inset 0 0 20px #77dcff22,0 0 13px #56dfff22}
+.cell.mirror:before{width:78%;height:7px;border-radius:8px;background:linear-gradient(90deg,#fff,#7cecff 48%,#fff);box-shadow:0 0 5px #fff,0 0 17px #63e8ff;transform:rotate(var(--angle))}
+.cell.mirror:after{content:'TAP ↻';position:absolute;left:0;right:0;top:3px;text-align:center;font:7px 'DM Mono';letter-spacing:1px;color:#d9faff;opacity:.85}
+.cell .mirror-glyph{position:absolute;inset:auto 0 3px;text-align:center;font:900 clamp(13px,2.2vw,19px) 'DM Mono';color:#fff;text-shadow:0 0 8px #61eaff,0 1px 4px #071225;pointer-events:none}
+.cell.beam-preview{background:linear-gradient(145deg,#1c6685,#153d63);border-color:#71eaff;box-shadow:inset 0 0 18px #65eaff55,0 0 10px #65eaff44}
+.cell.beam-preview:not(.mirror):not(.source):not(.target):after{content:'➜';font-size:clamp(15px,2.5vw,22px);color:#e1fcff;text-shadow:0 0 12px #64eaff;transform:rotate(var(--flow-angle,0deg))}
+.cell.source:before{content:'SOURCE';position:absolute;bottom:3px;font:7px 'DM Mono';color:#e4fbff;letter-spacing:1px}
+.cell.target:before{content:'GOAL';position:absolute;bottom:3px;font:7px 'DM Mono';color:#fff2c2;letter-spacing:1px}
+.cell.source:after{z-index:1}
+.cell.target:after{z-index:1}
+.board-legend{display:flex;justify-content:center;gap:15px;flex-wrap:wrap;margin:10px auto 0;font:9px 'DM Mono';color:#c3d6ef}
+.board-legend span{display:inline-flex;align-items:center;gap:5px}
+.board-legend b{font-size:16px;color:#fff}
 </style>
 </head>
 <body>
@@ -84,20 +99,21 @@ let game=null,history=[],moves=0,beamPath=[],hintsLeft=3,solved=false,beamTimer=
 function currentKey(){return mode==='daily'?'daily-'+today():String(game.level)}
 function resetGame(){if(!game)return;game=makePuzzle(game.level,mode==='daily');history=[];moves=0;solved=false;hintsLeft=3;beamPath=[];renderBoard();updateStats();$('feedback').textContent='THE LIGHT IS WAITING FOR YOU';}
 function startLevel(level=save.lastLevel||1,daily=false){mode=daily?'daily':'campaign';game=makePuzzle(level,daily);history=[];moves=0;solved=false;hintsLeft=3;beamPath=[];$('modeEyebrow').textContent=daily?'DAILY LIGHT CHALLENGE':'THE LIGHT TRIALS';$('levelTitle').textContent=daily?'Daily beam':('Level '+String(level).padStart(2,'0'));$('statLevel').textContent=daily?'☼':String(level).padStart(2,'0');$('statHints').textContent=hintsLeft;showScreen('game');renderBoard();updateStats();$('feedback').textContent='ROTATE THE PRISMS TO GUIDE THE LIGHT';if(level===1&&!save.completed[1]&&!daily&&!save.tutorial){openTutorial();save.tutorial=true;persist()}}
+function getBeamPreview(){let x=game.start.x,y=game.start.y,dir=rotatedStartDirection(),seen=new Set([y*game.n+x]),path=[{x,y}],success=false,loop=false;for(let step=0;step<game.n*game.n*4;step++){const nx=x+dirs[dir][0],ny=y+dirs[dir][1];if(nx<0||ny<0||nx>=game.n||ny>=game.n)break;x=nx;y=ny;const key=y*game.n+x;if(seen.has(key)){loop=true;break}seen.add(key);path.push({x,y});if(x===game.end.x&&y===game.end.y){success=true;break}const m=game.mirrors.find(v=>v.x===x&&v.y===y);if(m)dir=(m.orientation===0?slashMap:backMap)[dir]}return{path,success,loop}}
 function renderBoard(){
  const b=$('board');b.innerHTML='';b.style.gridTemplateColumns='repeat('+game.n+',1fr)';
  const map=new Map(game.mirrors.map(m=>[m.y*game.n+m.x,m]));
- const beamSet=new Set(beamPath.map(p=>p.y*game.n+p.x));
+ const preview=getBeamPreview();const beamSet=new Set(preview.path.map(p=>p.y*game.n+p.x));const previewDirs=new Map();for(let i=0;i<preview.path.length-1;i++){const a=preview.path[i],z=preview.path[i+1];previewDirs.set(a.y*game.n+a.x,Math.atan2(z.y-a.y,z.x-a.x)*180/Math.PI)}
  for(let y=0;y<game.n;y++)for(let x=0;x<game.n;x++){
   const idx=y*game.n+x,el=document.createElement('button');el.className='cell';el.type='button';el.setAttribute('aria-label','Tile '+(y+1)+','+(x+1));
   if(game.start.x===x&&game.start.y===y){el.classList.add('source');el.title='Light source'}
   else if(game.end.x===x&&game.end.y===y){el.classList.add('target');el.title='Crystal target'}
-  const m=map.get(idx);if(m){el.classList.add('mirror');if(m.decoy)el.classList.add('decoy');el.style.setProperty('--angle',m.orientation===0?'45deg':'-45deg');el.innerHTML='<span style="font:8px DM Mono;position:absolute;bottom:3px;right:5px;color:#b8d9ef;opacity:.65">'+(m.orientation===0?'/':'\\')+'</span>';el.addEventListener('click',()=>rotateMirror(idx))}
-  if(beamSet.has(idx)){el.classList.add('beam')}
+  const m=map.get(idx);if(m){el.classList.add('mirror');if(m.decoy)el.classList.add('decoy');el.style.setProperty('--angle',m.orientation===0?'-45deg':'45deg');el.innerHTML='<span class="mirror-glyph">'+(m.orientation===0?'/':'\\')+'</span>';el.title='Mirror '+(m.orientation===0?'slash /':'backslash \\')+' · tap to rotate';el.addEventListener('click',()=>rotateMirror(idx))}
+  if(beamSet.has(idx)){el.classList.add('beam-preview');if(previewDirs.has(idx))el.style.setProperty('--flow-angle',previewDirs.get(idx)+'deg')}
   b.appendChild(el)
  }
  $('statPrisms').textContent=game.turns.length;
- $('boardCaption').innerHTML=mode==='daily'?'Daily challenge · Find the cleanest reflection.':'Tap a prism to rotate it. <strong>Guide the beam to the crystal.</strong>';
+ $('boardCaption').innerHTML=mode==='daily'?'Daily challenge · Find the cleanest reflection.':'Live path preview: follow the glowing arrows. Tap a mirror to flip <strong>/</strong> into <strong>\\</strong> and watch the route change.';
  $('bestMoves').textContent=save.best[currentKey()]??'—';
 }
 function updateStats(){$('statMoves').textContent=moves;$('statHints').textContent=hintsLeft;$('statPrisms').textContent=game?.turns.length||0}

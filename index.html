@@ -62,10 +62,10 @@ function generate(){
  for(let i=1;i<path.length-1;i++){
   let prev=path[i-1],cur=path[i],next=path[i+1],dx1=(cur%N)-(prev%N),dy1=Math.floor(cur/N)-Math.floor(prev/N),dx2=(next%N)-(cur%N),dy2=Math.floor(next/N)-Math.floor(cur/N);
   let incoming=dirs.findIndex(d=>d[0]===dx1&&d[1]===dy1),outgoing=dirs.findIndex(d=>d[0]===dx2&&d[1]===dy2);
-  if(incoming!==outgoing){let t=turnType(incoming,outgoing);if(t>=0)tiles[cur]={type:'mirror',solution:t,rot:rand(2)}}
+  if(incoming!==outgoing){let t=turnType(incoming,outgoing);if(t>=0)tiles[cur]={type:'mirror',solution:t,rot:1-t,route:true}}
  }
  // Add decoy mirrors and a few blockers away from the intended route.
- for(let i=0;i<N*N;i++)if(!pathSet.has(i)&&i!==source&&i!==target){let r=Math.random();if(r<.23)tiles[i]={type:'mirror',solution:rand(2),rot:rand(2)};else if(r<.34)tiles[i]={type:'wall',rot:0}}
+ for(let i=0;i<N*N;i++)if(!pathSet.has(i)&&i!==source&&i!==target){let r=Math.random();if(r<.23)tiles[i]={type:'mirror',solution:rand(2),rot:rand(2),route:false};else if(r<.34)tiles[i]={type:'wall',rot:0}}
  tiles[source]={type:'source',rot:0};tiles[target]={type:'target',rot:0};
  initial=tiles.map(t=>({...t}));moves=0;solved=false;hinted=false;draw();
 }
@@ -86,7 +86,7 @@ function draw(){
  tiles.forEach((t,i)=>{
   let el=document.createElement('button');el.className='cell '+t.type+(t.type==='mirror'?(t.rot===0?' slash':' back'):'');
   if(beamPath.includes(i)&&t.type!=='source'&&t.type!=='target')el.classList.add('lit');
-  if(hinted&&t.type==='mirror'&&t.rot!==t.solution)el.classList.add('pathhint');
+  if(hinted&&t.type==='mirror'&&t.route&&t.rot!==t.solution)el.classList.add('pathhint');
   if(t.type==='mirror'){el.setAttribute('aria-label','Mirror, tap to rotate');el.innerHTML='<span class="turn">↻</span>';el.addEventListener('click',()=>rotate(i))}
   else if(t.type==='wall'){el.disabled=true;el.setAttribute('aria-label','Blocked tile')}
   else if(t.type==='source')el.setAttribute('aria-label','Light source');

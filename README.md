@@ -1,22 +1,21 @@
-# MAGNET PANIC
+# FLIPFALL — Defy the Drop
 
-A single-file HTML5 arcade prototype built for browser play. Drag the magnet to bend its field: gold chips are attracted while hazards are pushed away or pulled closer depending on polarity. Collect 12 chips, then reach the exit rift.
+A one-touch arcade survival game. Your little runner moves through a tunnel; tap to switch between the ceiling and floor, dodge spikes on your current wall, and collect gold shards.
 
 ## Controls
-- Mouse / touch: drag to move the magnet
-- Tap the magnet: flip polarity
-- Space: flip polarity (keyboard)
-- Esc: pause
+- Tap the arena or press **FLIP GRAVITY** to switch walls.
+- **Space** / **Arrow Up** also flips gravity.
+- Pause, restart, and return home with the on-screen controls.
 
-## Current prototype features
-- Endless stage progression with increasing hazard count
-- Magnet attraction / repulsion interactions
-- Score, combo bonus, lives, personal-best persistence
-- Responsive canvas layout for desktop and mobile
-- CrazyGames SDK v3 script and gameplay lifecycle calls
+## Included
+- 60 campaign descents with progressive obstacle density and speed
+- Daily descent with a date-seeded obstacle layout
+- Collectible shards, personal bests, and local progress saves
+- Touch, mouse, and keyboard controls
+- Responsive canvas gameplay and synthesized sound effects
 
-## Important status
-This is an early playable prototype, not a finished or originality-validated commercial release. It currently has local personal-best storage only; no global leaderboard, ad placements, cloud saves, or monetization integration. It needs real browser/mobile playtesting, balancing, accessibility checks, and CrazyGames SDK review before submission.
+## Status
+This is a playable prototype. Progress and best scores are stored locally in the browser. There is no online leaderboard, account system, advertising, or monetization integration yet. Gameplay balance and cross-device playtesting are still needed before a public commercial launch.
 
 ## Run
 Open `index.html` in a modern browser. No build step is required.

@@ -77,6 +77,7 @@ function draw(){
  ctx.restore();
 }
 function frame(t){const dt=Math.min((t-last)/16.67||1,2);last=t;update(dt);draw();requestAnimationFrame(frame)}
+level(); // Initialize world objects before the first draw (prevents menu-screen crash).
 requestAnimationFrame(frame);
 async function sdkStart(){try{if(window.CrazyGames?.SDK){await window.CrazyGames.SDK.init();window.CrazyGames.SDK.game.gameplayStart()}}catch(e){console.info('SDK unavailable in preview',e)}}
 function sdkStop(){try{window.CrazyGames?.SDK?.game?.gameplayStop()}catch(e){}}

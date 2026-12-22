@@ -1,22 +1,22 @@
-# THREADBOUND
+# MAGNET PANIC
 
-THREADBOUND is an original browser-based arcade prototype: guide a living constellation by steering its pulse. The flock follows the pulse's trail while you collect sparks, pass moving gates, and avoid roaming hazards.
+A single-file HTML5 arcade prototype built for browser play. Drag the magnet to bend its field: gold chips are attracted while hazards are pushed away or pulled closer depending on polarity. Collect 12 chips, then reach the exit rift.
 
 ## Controls
-- Move: WASD / arrow keys
-- Mouse or touch: drag/hold to steer
-- Mobile: on-screen left/right buttons
+- Mouse / touch: drag to move the magnet
+- Tap the magnet: flip polarity
+- Space: flip polarity (keyboard)
 - Esc: pause
 
-## Game loop
-- Collect 5 sparks to unlock the route through the gates.
-- Pass every gate, then reach the far-right exit to advance.
-- Hazards cost a life and reduce score.
-- Each run generates a fresh field; levels add more hazards.
-- Personal best and a local top-five score list are stored in the browser.
+## Current prototype features
+- Endless stage progression with increasing hazard count
+- Magnet attraction / repulsion interactions
+- Score, combo bonus, lives, personal-best persistence
+- Responsive canvas layout for desktop and mobile
+- CrazyGames SDK v3 script and gameplay lifecycle calls
 
-## Run locally
+## Important status
+This is an early playable prototype, not a finished or originality-validated commercial release. It currently has local personal-best storage only; no global leaderboard, ad placements, cloud saves, or monetization integration. It needs real browser/mobile playtesting, balancing, accessibility checks, and CrazyGames SDK review before submission.
+
+## Run
 Open `index.html` in a modern browser. No build step is required.
-
-## CrazyGames
-The HTML5 build loads CrazyGames SDK v3 and initializes gameplay lifecycle events. Global leaderboard access is not enabled in this prototype: CrazyGames leaderboard access is invitation/configuration-gated. Browser, mobile, SDK, and platform QA remain required before submission.
